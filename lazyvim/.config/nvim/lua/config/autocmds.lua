@@ -54,7 +54,5 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function()
     -- Показываем все скрытые символы разметки (кавычки, звёздочки, ссылки)
     vim.opt_local.conceallevel = 0
-    -- Останавливаем Treesitter для этого буфера (убирает стилизацию и шрифты)
-    vim.treesitter.stop()
   end,
 })
