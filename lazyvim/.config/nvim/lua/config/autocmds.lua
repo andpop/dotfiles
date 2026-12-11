@@ -28,8 +28,8 @@ if vim.fn.executable("xkb-switch") == 1 then
     end,
   })
 
-  -- При входе в режим вставки (i, a, o и др.): возвращаем ту раскладку, которая была
   vim.api.nvim_create_autocmd("InsertEnter", {
+    -- При входе в режим вставки (i, a, o и др.): возвращаем ту раскладку, которая была
     group = layout_group,
     callback = function()
       if saved_layout ~= "us" then
@@ -48,3 +48,13 @@ if vim.fn.executable("xkb-switch") == 1 then
     end,
   })
 end
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "markdown" },
+  callback = function()
+    -- Показываем все скрытые символы разметки (кавычки, звёздочки, ссылки)
+    vim.opt_local.conceallevel = 0
+    -- Останавливаем Treesitter для этого буфера (убирает стилизацию и шрифты)
+    vim.treesitter.stop()
+  end,
+})
